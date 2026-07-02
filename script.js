@@ -183,6 +183,8 @@ backFace.appendChild(image);
       if (cards[index].classList.contains('matched')) {
         cards[index].disabled = true;
         cards[index].setAttribute('aria-label', 'Matched card');
+         const happysound = new Audio("playzz-wow-491092.mp3");
+         happysound.play();
         setTimeout(function() {
           cards[index].hidden = true;
         }, 2000);

@@ -16,9 +16,16 @@
         <img id="logo" src="Jerry Can Logo.png" alt="Jerry Can Logo">
         A Charity Water Game!</p>
       <h1> Water Memory</h1>
-      <p class="intro">Flip two cards at a time, find every pair, and beat your best time.</p>
+      <p class="intro">Flip two cards at a time, find every pair, and beat your best time.
+      <br>
+        Pick your difficulty below!</p>
     </section>
-
+ <select id="difficulty" class="form">
+          <option value="">Select a level!</option>
+          <option value="Easy">Easy</option>
+          <option value="Normal">Normal</option>
+          <option value="Hard">Hard</option>
+        </select>
     <section class="panel" aria-label="Game status">
       <div class="stat">
         <span class="stat-label">Moves</span>
@@ -44,7 +51,7 @@
     </section>
 
     <section class="message-area" aria-live="polite">
-      <div id="statusMessage" class="status-message">Find all 8 pairs to win.</div>
+      <div id="statusMessage" class="status-message">Find all <span id="pairCount">8</span> pairs to win.</div>
     </section>
 
     <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>

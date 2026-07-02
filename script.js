@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var images = ["star.png", "bucket1.png", "droplet1.png", "droplet2.png", "bucket2.png", "Jerry Can.png", "polluted1.png", "polluted2.png"];
+  var images = ["star.png", "bucket1.png", "droplet1.png", "droplet2.png", "bucket2.png", "Jerry Can.png", "polluted1.png", "polluted2.png", "droplet3.png", "star2.png"];
   var gameBoard = document.getElementById('gameBoard');
   var movesElement = document.getElementById('moves');
   var timerElement = document.getElementById('timer');
@@ -21,6 +21,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var elapsedSeconds = 0;
   var bestTime = null;
   var bestScore = null;
+  var totalPairs = images.length;
+
+  function updateStatusMessage() {
+    statusMessage.innerHTML = 'Find all <span id="pairCount">' + totalPairs + '</span> pairs to win.';
+  }
+
   function loadBestTime() {
     var savedTime = localStorage.getItem(storageKey);
 
@@ -110,10 +116,11 @@ document.addEventListener('DOMContentLoaded', function () {
     elapsedSeconds = 0;
     timerElement.textContent = '00:00';
     movesElement.textContent = '0';
-    statusMessage.textContent = 'Find all 8 pairs to win.';
+    updateStatusMessage();
     statusMessage.classList.remove('win');
   }
-
+const difficulty = document.getElementById("difficulty");
+  
   function createCard(img, index) {
     var card = document.createElement('button');
     var inner = document.createElement('span');
@@ -145,8 +152,22 @@ backFace.appendChild(image);
   }
 
   function buildBoard() {
+    var baseImages=images;
     var cardValues = shuffle(images.concat(images));
-
+ 
+    console.log(difficulty.value);
+    if (difficulty.value == "Easy"){
+    baseImages = images.slice(0,4);  
+    } 
+    if (difficulty.value == "Normal"){
+    baseImages = images.slice(0,8);  
+    }
+    if (difficulty.value == "Hard"){
+    baseImages = images.slice(0,11);  
+    }
+    totalPairs = baseImages.length;
+    updateStatusMessage();
+    var cardValues = shuffle(baseImages.concat(baseImages));
     gameBoard.innerHTML = '';
     cards = [];
 
@@ -158,10 +179,13 @@ backFace.appendChild(image);
   }
 
   function disableMatchedCards() {
-    for (var index = 0; index < cards.length; index++) {
+    for (let index = 0; index < cards.length; index++) {
       if (cards[index].classList.contains('matched')) {
         cards[index].disabled = true;
         cards[index].setAttribute('aria-label', 'Matched card');
+        setTimeout(function() {
+          cards[index].hidden = true;
+        }, 2000);
       }
     }
   }
@@ -176,7 +200,7 @@ backFace.appendChild(image);
     matchedPairs += 1;
     disableMatchedCards();
 
-    if (matchedPairs === images.length) {
+    if (matchedPairs === totalPairs) {
       endGame();
     }
 
@@ -288,6 +312,7 @@ backFace.appendChild(image);
   }
 
   restartButton.addEventListener('click', restartGame);
+  difficulty.addEventListener('change', restartGame);
   loadBestScore();
   loadBestTime();
   resetGameState();
